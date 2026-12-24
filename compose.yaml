@@ -1,0 +1,28 @@
+name: dehopre-dev
+services:
+  website:
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8080/
+      timeout: 3s
+      interval: 30s
+      start_period: 10s
+      start_interval: 1s
+    image: ghcr.io/fabiendehopre/dehopre.dev@sha256:6120dc2aa4826629c317937c8a1141c5f46bc6761f1d49e4673c9c0fd276d037
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "8090"
+        protocol: tcp
+    read_only: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /data:mode=1777
