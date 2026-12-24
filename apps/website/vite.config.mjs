@@ -6,6 +6,18 @@ import { defineConfig } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
+/** What the browser requests besides the pages. Production only serves files, so the build has to write them (ADR 0002). */
+const STATIC_RESPONSES = [
+  '/404.html',
+  // The data the router fetches on client-side navigation: one route per `*.server.ts` file in `src/app/pages`.
+  '/api/_analog/pages/index',
+  '/api/_analog/pages/(default)/projects',
+  // One image per entry of `PAGE_TITLES`.
+  '/og/home.png',
+  '/og/about.png',
+  '/og/projects.png',
+];
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   return {
@@ -34,6 +46,16 @@ export default defineConfig(({ mode }) => {
         nitro: {
           // A prerendered page that answers non-200 (e.g. a Project fetch from GitHub failed) fails the build (ADR 0001).
           prerender: { failOnError: true },
+          hooks: {
+            // Added here rather than in the `routes` above, which all end up in the sitemap.
+            'prerender:routes': (routes) => {
+              if (mode === 'production') {
+                for (const route of STATIC_RESPONSES) {
+                  routes.add(route);
+                }
+              }
+            },
+          },
         },
       }),
       tailwindcss(),

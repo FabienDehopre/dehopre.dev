@@ -12,12 +12,16 @@ The rulebook for code in `apps/website`: follow every rule when writing code, ch
 - Reach browser-only APIs (`window`, `localStorage`, `matchMedia`) through the injected `DOCUMENT` (`document.defaultView`), and run that code in `afterNextRender` or behind `Platform.isBrowser`. Why: every component renders on the server first (SSR with `withEventReplay()` hydration). Pattern: `services/theme.ts`, initialised from `components/layout/layout.ts`.
 - Read route params and query params as component `input()`s. Why: the router is set up with `withComponentInputBinding()` and `paramsInheritanceStrategy: 'always'`, so child routes also receive parent params.
 
+### Server routes and page data
+
+- Add the browser-facing output of every new `*.server.ts` file and Open Graph image to `STATIC_RESPONSES` in `apps/website/vite.config.mjs`. Why: production serves files only, so a response the build did not write is a 404 (`docs/adr/0002-static-container-on-vps.md`).
+
 ### Components
 
 - Put a component's logic, inline `template`, and inline `styles` in one `.ts` file.
 - Declare host bindings and listeners in the decorator's `host` object.
 - Build forms as Reactive forms.
-- Write image `ngSrc` paths relative to the site root. Why: production builds serve images through `provideNetlifyLoader('https://dehopre.dev/')` (Netlify Image CDN); dev serves them unoptimised.
+- Write image `ngSrc` paths relative to the site root. Commit raster images at twice their displayed size. Why: no image CDN resizes them, so the browser downloads the file as it is.
 
 ### Templates
 

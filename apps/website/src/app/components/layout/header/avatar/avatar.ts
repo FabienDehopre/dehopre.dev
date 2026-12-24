@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
     <a aria-label="Home" [class]="cssClass() + 'pointer-events-auto'" [routerLink]="['/']" [style]="cssStyles()">
       <img
         alt="Picture of Fabien Dehopré"
-        ngSrc="/images/avatar.jpg"
+        ngSrc="/images/avatar-128.jpg"
         priority
         [class]="imageCssClass()"
         [height]="size()"

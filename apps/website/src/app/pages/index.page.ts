@@ -6,6 +6,7 @@ import type { load } from './index.server';
 import { getLoadResolver } from '@analogjs/router';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 
+import { ogImageUrl, PAGE_TITLES } from '../../models/page-title';
 import { Container } from '../components/container/container';
 import { FeaturedProjects } from '../components/featured-projects';
 import { SocialLink } from '../components/social-link';
@@ -15,13 +16,13 @@ export const DESCRIPTION = `I'm Fabien Dehopré, a fullstack developer using Ang
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- required by AnalogJS
 export const routeMeta: RouteMeta = {
-  title: `Fabien Dehopré - ${TITLE}`,
+  title: PAGE_TITLES.home,
   meta: [
     { name: 'description', content: DESCRIPTION },
     { name: 'og:type', content: 'website' },
-    { name: 'og:title', content: `Fabien Dehopré - ${TITLE}` },
+    { name: 'og:title', content: PAGE_TITLES.home },
     { name: 'og:description', content: DESCRIPTION },
-    { name: 'og:image', content: `https://dehopre.dev/api/v1/og-images?title=${encodeURIComponent(`Fabien Dehopré - ${TITLE}`)}` },
+    { name: 'og:image', content: ogImageUrl('home') },
     { name: 'og:url', content: 'https://dehopre.dev' },
   ],
   resolve: {
