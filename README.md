@@ -11,6 +11,10 @@
 [Click here to finish setting up your workspace!](https://cloud.nx.app/connect/wWAuBJiUS8)
 
 
+## Hosting
+
+The site runs in a Docker container on a VPS. See [Host the site on the VPS](docs/hosting.md) for the setup, the deployment, and the rollback.
+
 ## Run tasks
 
 To run the dev server for your app, use:

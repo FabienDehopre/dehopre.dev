@@ -26,6 +26,13 @@
         }
       }
     },
+    "image": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "docker build --file apps/website/Dockerfile --tag dehopre.dev:local ."
+      }
+    },
     "serve": {
       "executor": "@analogjs/platform:vite-dev-server",
       "continuous": true,
