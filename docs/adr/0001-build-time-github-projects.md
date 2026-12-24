@@ -1,6 +1,6 @@
 # Project data is fetched from GitHub at build time
 
-The site is a static prerender on Netlify, so Project data (description, languages, homepage, archived state) is fetched from the GitHub API during the build, not per request. Any fetch failure (renamed-away, deleted or private repository, API outage, rate limit) fails the build instead of silently dropping the Project: Netlify keeps serving the last good deploy, and the build log names the broken repository. A weekly GitHub Actions cron calls a Netlify build hook so the data doesn't go stale between commits. Builds authenticate with a token (a Netlify secret on Netlify, the built-in `GITHUB_TOKEN` in CI) because unauthenticated calls from shared build IPs hit the 60-requests-per-hour limit.
+The site is a static prerender, so Project data (description, languages, homepage, archived state) is fetched from the GitHub API during the build, not per request. Any fetch failure (renamed-away, deleted or private repository, API outage, rate limit) fails the build instead of silently dropping the Project: the last good deploy stays live, and the build log names the broken repository. The deploy workflow also runs weekly so the data doesn't go stale between commits (hosting: [ADR 0002](0002-static-container-on-vps.md)). Builds authenticate with the built-in `GITHUB_TOKEN` of GitHub Actions because unauthenticated calls from shared build IPs hit the 60-requests-per-hour limit.
 
 ## Considered Options
 

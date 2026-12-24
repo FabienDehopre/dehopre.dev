@@ -5,21 +5,21 @@ import type { load } from './projects.server';
 import { getLoadResolver } from '@analogjs/router';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 
+import { ogImageUrl, PAGE_TITLES } from '../../../models/page-title';
 import { ProjectCard } from '../../components/project-card';
 
-const PAGE_TITLE = 'Projects - Fabien Dehopré';
 const HEADLINE = 'Things I\'ve made: apps, tools and experiments.';
 const DESCRIPTION = 'A hand-picked selection of the things I\'ve built and published on GitHub. They are all open source, so feel free to dig into the code.';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- required by AnalogJS
 export const routeMeta: RouteMeta = {
-  title: PAGE_TITLE,
+  title: PAGE_TITLES.projects,
   meta: [
     { name: 'description', content: DESCRIPTION },
     { name: 'og:type', content: 'website' },
-    { name: 'og:title', content: PAGE_TITLE },
+    { name: 'og:title', content: PAGE_TITLES.projects },
     { name: 'og:description', content: DESCRIPTION },
-    { name: 'og:image', content: `https://dehopre.dev/api/v1/og-images?title=${encodeURIComponent(PAGE_TITLE)}` },
+    { name: 'og:image', content: ogImageUrl('projects') },
     { name: 'og:url', content: 'https://dehopre.dev/projects' },
   ],
   resolve: {

@@ -4,8 +4,8 @@ import { workspaceRoot } from '@nx/devkit';
 import { nxE2EPreset } from '@nx/playwright/preset';
 import { defineConfig, devices } from '@playwright/test';
 
-// For CI, you may want to set BASE_URL to the deployed application.
-const BASE_URL = env['BASE_URL'] ?? 'http://localhost:4200';
+// Set BASE_URL to test the production container (or any deployed site) instead of the dev server.
+const DEPLOYED_URL = env['BASE_URL'];
 
 /**
  * Read environment variables from file.
@@ -18,20 +18,26 @@ const BASE_URL = env['BASE_URL'] ?? 'http://localhost:4200';
  */
 export default defineConfig({
   ...nxE2EPreset(__filename, { testDir: './src' }),
+  // The dev server renders on request, so it cannot show what the static build left out.
+  testIgnore: DEPLOYED_URL ? [] : ['**/static-hosting.spec.ts'],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     // eslint-disable-next-line @typescript-eslint/naming-convention
-    baseURL: BASE_URL,
+    baseURL: DEPLOYED_URL ?? 'http://localhost:4200',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
   /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'pnpm exec nx run website:serve',
-    url: 'http://localhost:4200',
-    reuseExistingServer: true,
-    cwd: workspaceRoot,
-  },
+  ...(DEPLOYED_URL
+    ? {}
+    : {
+        webServer: {
+          command: 'pnpm exec nx run website:serve',
+          url: 'http://localhost:4200',
+          reuseExistingServer: true,
+          cwd: workspaceRoot,
+        },
+      }),
   projects: [
     {
       name: 'chromium',
