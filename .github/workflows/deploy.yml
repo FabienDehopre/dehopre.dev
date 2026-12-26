@@ -85,17 +85,20 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: image
+          # Outside the checkout, so that the artifact cannot replace the script that runs below.
+          path: ${{ runner.temp }}/image
 
       - name: Push the image
         id: push
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          docker load --input image.tar.gz
+          docker load --input "$RUNNER_TEMP/image/image.tar.gz"
           docker tag dehopre.dev:local "$IMAGE_NAME:$GITHUB_SHA"
           docker tag dehopre.dev:local "$IMAGE_NAME:latest"
           echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker push --all-tags "$IMAGE_NAME"
+          docker push "$IMAGE_NAME:$GITHUB_SHA"
+          docker push "$IMAGE_NAME:latest"
           digest=$(docker buildx imagetools inspect "$IMAGE_NAME:$GITHUB_SHA" --format '{{.Manifest.Digest}}')
           echo "image=$IMAGE_NAME@$digest" >> "$GITHUB_OUTPUT"
 
