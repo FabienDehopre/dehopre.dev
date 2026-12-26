@@ -60,7 +60,7 @@
     "@nx/vitest": "23.3.3",
     "@nx/web": "23.3.3",
     "@nx/workspace": "23.3.3",
-    "@oxc-project/runtime": "0.163.0",
+    "@oxc-project/runtime": "0.164.0",
     "@playwright/test": "1.66.1",
     "@schematics/angular": "22.3.2",
     "@spartan-ng/cli": "1.11.3",
