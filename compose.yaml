@@ -13,7 +13,7 @@ services:
       interval: 30s
       start_period: 10s
       start_interval: 1s
-    image: ghcr.io/fabiendehopre/dehopre.dev@sha256:1a45d32cdec76668b3e3556a7451be78a764ff7d1454750e5873207a5d0d55e5
+    image: ghcr.io/fabiendehopre/dehopre.dev@sha256:33555e1f5d3993568491622d6ec0017aa559efea77ed05c51d37e58a376e9ff4
     ports:
       - mode: ingress
         host_ip: 127.0.0.1
